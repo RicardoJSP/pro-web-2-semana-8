@@ -60,11 +60,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['action']) && $_POST['a
 ?>
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <title>Panel de Administración</title>
-    <link rel="stylesheet" href="administracion.css">
+    <link rel="stylesheet" href="gestion.css">
 </head>
+
 <body>
 
     <div class="panel-header">
@@ -126,7 +128,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['action']) && $_POST['a
                     <select name="id_cliente" required>
                         <?php
                         $clientes = $conn->query("SELECT id_cliente, nombre FROM CLIENTE");
-                        while($c = $clientes->fetch_assoc()) {
+                        while ($c = $clientes->fetch_assoc()) {
                             echo "<option value='{$c['id_cliente']}'>{$c['nombre']} (ID: {$c['id_cliente']})</option>";
                         }
                         ?>
@@ -137,7 +139,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['action']) && $_POST['a
                     <select name="id_producto" required>
                         <?php
                         $productos = $conn->query("SELECT id_producto, nombre, stock FROM PRODUCTO");
-                        while($p = $productos->fetch_assoc()) {
+                        while ($p = $productos->fetch_assoc()) {
                             echo "<option value='{$p['id_producto']}'>{$p['nombre']} [Disponibles: {$p['stock']}]</option>";
                         }
                         ?>
@@ -158,16 +160,23 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['action']) && $_POST['a
     <h3>PRODUCTOS</h3>
     <table class="tabla-cuadrcula">
         <thead>
-            <tr><th>ID</th><th>Nombre</th><th>Precio</th><th>Stock Disponible</th></tr>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Precio</th>
+                <th>Stock Disponible</th>
+            </tr>
         </thead>
         <tbody>
             <?php
             $res = $conn->query("SELECT * FROM PRODUCTO");
-            if($res->num_rows > 0) {
-                while($row = $res->fetch_assoc()) {
+            if ($res->num_rows > 0) {
+                while ($row = $res->fetch_assoc()) {
                     echo "<tr><td>{$row['id_producto']}</td><td>{$row['nombre']}</td><td>\${$row['precio']}</td><td>{$row['stock']} unidades</td></tr>";
                 }
-            } else { echo "<tr><td colspan='4'>No hay registros. Introduce al menos 3 productos.</td></tr>"; }
+            } else {
+                echo "<tr><td colspan='4'>No hay registros. Introduce al menos 3 productos.</td></tr>";
+            }
             ?>
         </tbody>
     </table>
@@ -175,16 +184,22 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['action']) && $_POST['a
     <h3>CLIENTES</h3>
     <table class="tabla-cuadrcula">
         <thead>
-            <tr><th>ID</th><th>Nombre</th><th>Email</th></tr>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Email</th>
+            </tr>
         </thead>
         <tbody>
             <?php
             $res = $conn->query("SELECT * FROM CLIENTE");
-            if($res->num_rows > 0) {
-                while($row = $res->fetch_assoc()) {
+            if ($res->num_rows > 0) {
+                while ($row = $res->fetch_assoc()) {
                     echo "<tr><td>{$row['id_cliente']}</td><td>{$row['nombre']}</td><td>{$row['email']}</td></tr>";
                 }
-            } else { echo "<tr><td colspan='3'>No hay registros. Introduce al menos 3 clientes.</td></tr>"; }
+            } else {
+                echo "<tr><td colspan='3'>No hay registros. Introduce al menos 3 clientes.</td></tr>";
+            }
             ?>
         </tbody>
     </table>
@@ -193,7 +208,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['action']) && $_POST['a
     <h3>COMPRAS</h3>
     <table class="tabla-cuadrcula">
         <thead>
-            <tr><th>ID Compra</th><th>Cliente</th><th>Producto</th><th>Cantidad</th><th>Fecha/Hora Transacción</th></tr>
+            <tr>
+                <th>ID Compra</th>
+                <th>Cliente</th>
+                <th>Producto</th>
+                <th>Cantidad</th>
+                <th>Fecha/Hora Transacción</th>
+            </tr>
         </thead>
         <tbody>
             <?php
@@ -201,13 +222,15 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['action']) && $_POST['a
                                  FROM COMPRA co
                                  INNER JOIN CLIENTE cl ON co.id_cliente = cl.id_cliente
                                  INNER JOIN PRODUCTO pr ON co.id_producto = pr.id_producto");
-            if($res->num_rows > 0) {
-                while($row = $res->fetch_assoc()) {
+            if ($res->num_rows > 0) {
+                while ($row = $res->fetch_assoc()) {
                     echo "<tr><td>{$row['id_compra']}</td>
                     <td>{$row['cliente']}</td><td>{$row['producto']}</td>
                     <td>{$row['cantidad']}</td><td>{$row['fecha_compra']}</td></tr>";
                 }
-            } else { echo "<tr><td colspan='5'>No se han registrado operaciones de compra aún.</td></tr>"; }
+            } else {
+                echo "<tr><td colspan='5'>No se han registrado operaciones de compra aún.</td></tr>";
+            }
             ?>
         </tbody>
     </table>
@@ -231,10 +254,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['action']) && $_POST['a
                                  GROUP BY c.id_cliente, c.nombre, c.email
                                  HAVING total_compras > 2
                                  ORDER BY total_compras DESC";
-                
+
                 $res_avanzado = $conn->query($sql_avanzado);
-                if($res_avanzado && $res_avanzado->num_rows > 0) {
-                    while($row = $res_avanzado->fetch_assoc()) {
+                if ($res_avanzado && $res_avanzado->num_rows > 0) {
+                    while ($row = $res_avanzado->fetch_assoc()) {
                         echo "<tr class='fila-destacada'>
                                 <td>👤 {$row['nombre']}</td>
                                 <td>{$row['email']}</td>
@@ -252,45 +275,46 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['action']) && $_POST['a
 
     <!-- validaciones de productos y clientes -->
     <script>
-    function validarProducto() {
-        const nombre = document.getElementById('nombre_prod').value.trim();
-        const precio = document.getElementById('precio_prod').value;
-        const stock = document.getElementById('stock_prod').value;
+        function validarProducto() {
+            const nombre = document.getElementById('nombre_prod').value.trim();
+            const precio = document.getElementById('precio_prod').value;
+            const stock = document.getElementById('stock_prod').value;
 
-        if (nombre === "") {
-            alert("El nombre del producto no puede estar vacío.");
-            return false;
+            if (nombre === "") {
+                alert("El nombre del producto no puede estar vacío.");
+                return false;
+            }
+            if (precio <= 0 || precio === "") {
+                alert("El precio debe ser un número entero mayor a 0.");
+                return false;
+            }
+            if (stock < 0 || stock === "") {
+                alert("El stock no puede ser un valor negativo.");
+                return false;
+            }
+            return true;
         }
-        if (precio <= 0 || precio === "") {
-            alert("El precio debe ser un número entero mayor a 0.");
-            return false;
-        }
-        if (stock < 0 || stock === "") {
-            alert("El stock no puede ser un valor negativo.");
-            return false;
-        }
-        return true;
-    }
 
-    function validarCliente() {
-        const nombre = document.getElementById('nombre_cli').value.trim();
-        const email = document.getElementById('email_cli').value.trim();
-        const regexEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        function validarCliente() {
+            const nombre = document.getElementById('nombre_cli').value.trim();
+            const email = document.getElementById('email_cli').value.trim();
+            const regexEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-        if (nombre === "") {
-            alert("Por favor, introduce el nombre completo del cliente.");
-            return false;
+            if (nombre === "") {
+                alert("Por favor, introduce el nombre completo del cliente.");
+                return false;
+            }
+            if (email === "") {
+                alert("El correo electrónico es obligatorio.");
+                return false;
+            }
+            if (!regexEmail.test(email)) {
+                alert("Estructura de correo electrónico no válida (ejemplo@dominio.com).");
+                return false;
+            }
+            return true;
         }
-        if (email === "") {
-            alert("El correo electrónico es obligatorio.");
-            return false;
-        }
-        if (!regexEmail.test(email)) {
-            alert("Estructura de correo electrónico no válida (ejemplo@dominio.com).");
-            return false;
-        }
-        return true;
-    }
     </script>
 </body>
+
 </html>
